@@ -22,8 +22,8 @@ is the overlay only: **no game files**. You need your own PC copy of Deus Ex (GO
   Wine-NX.
 - `deusex-setup.exe`, run once on the console. It fixes `Fire.dll` (otherwise the game
   crashes loading Liberty Island), prepares the Russian package for the mod, writes the
-  settings (Direct3D 9 through DXVK, fullscreen 1280×720, buttons as labelled on the
-  Switch) and
+  settings (Direct3D 9 through DXVK, fullscreen 960×540 stretched to the screen,
+  buttons as labelled on the Switch) and
   registers DirectSound. It works on your own game files and keeps the originals as
   `NAME.orig`.
 - DXVK's `d3d9.dll` next to the game, and a `dxvk.conf` that shows frames without
@@ -168,6 +168,12 @@ Each problem, what caused it and the fix, in the order they showed up.
 12. **Frames held to 30 or 20.** At 30–40 fps, waiting for the 60 Hz refresh held each
     frame to the next one. Fix: `d3d9.presentInterval = 0` in `dxvk.conf`. No tearing
     was seen on the console.
+13. **A small interface.** Deus Ex scales its interface only by whole multiples of 640×480
+    (`XRootWindow.hMultiplier`, an `int`): x1 at 1280×720 is small, and x2 (the
+    launcher's `GUIScalingFix`) leaves 640×360, which cuts the 640×480 inventory and
+    menu screens. Wine-NX's win32u emulates display modes below 1280×720 and stretches
+    them to the screen. Fix: fullscreen 960×540. The interface is a third larger, every
+    screen fits, and the frame rate is the same (the game is CPU-bound).
 
 ### Repository
 
@@ -228,8 +234,8 @@ Deus Ex (издание «Игра года», 1.112fm) на прошитой Ni
 - `deusex-setup.exe`, запускается один раз на консоли. Он:
   - исправляет `Fire.dll` (иначе игра падает при загрузке острова Свободы);
   - готовит русский пакет для мода;
-  - записывает настройки: Direct3D 9 через DXVK, полный экран 1280×720, кнопки как
-    подписаны на Switch;
+  - записывает настройки: Direct3D 9 через DXVK, полный экран 960×540 (растягивается на
+    весь экран), кнопки как подписаны на Switch;
   - регистрирует DirectSound.
 
   Работает с вашими файлами игры, оригиналы сохраняет как `NAME.orig`.
@@ -364,6 +370,12 @@ Deus Ex (издание «Игра года», 1.112fm) на прошитой Ni
 12. **Кадры прилипали к 30 или 20.** При 30–40 кадрах ожидание обновления экрана (60 Гц)
     задерживало каждый кадр до следующего. Решение: `d3d9.presentInterval = 0` в
     `dxvk.conf`. Разрывов картинки на консоли не видно.
+13. **Мелкий интерфейс.** Deus Ex увеличивает интерфейс только целыми шагами от 640×480
+    (`XRootWindow.hMultiplier` — целое число): x1 при 1280×720 мелко, а x2 (`GUIScalingFix`
+    лаунчера) оставляет 640×360 и обрезает экраны инвентаря и меню, рассчитанные на
+    640×480. win32u в Wine-NX эмулирует режимы экрана меньше 1280×720 и растягивает их на
+    экран. Решение: полный экран 960×540. Интерфейс на треть крупнее, все экраны
+    помещаются, а кадров столько же (игра упирается в процессор).
 
 ### Лицензия и благодарности
 

@@ -605,9 +605,11 @@ static const struct ini_key deusex_ini_firstrun[] = { { "FirstRun", "1100" } };
 static const struct ini_key deusex_ini_deusexe[] =
     { { "RawInput", "False" }, { "FPSLimit", "60" }, { "BorderlessFullscreenWindow", "False" } };
 static const struct ini_key deusex_ini_engine[] = { { "GameRenderDevice", "D3D9Drv.D3D9RenderDevice" } };
+/* 960x540, which Wine-NX emulates and stretches to the 1280x720 screen: the interface
+ * (whole multiples of 640x480 only) comes out a third larger, and every screen fits */
 static const struct ini_key deusex_ini_client[] =
 {
-    { "FullscreenViewportX", "1280" }, { "FullscreenViewportY", "720" },
+    { "FullscreenViewportX", "960" }, { "FullscreenViewportY", "540" },
     { "WindowedViewportX", "1280" }, { "WindowedViewportY", "720" },
     { "FullscreenColorBits", "32" }, { "WindowedColorBits", "32" },
     { "StartupFullscreen", "True" },

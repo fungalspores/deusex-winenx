@@ -37,7 +37,8 @@ deusex-setup.exe from the player's own game (tools/src/deusex_setup, the same re
                                       msvcp140 is not in Wine-NX, vcruntime140 is but the
                                       Microsoft msvcp140 goes with its own (deusex/components/
                                       vc2022, from Microsoft's redistributable 14.44)
-  System/DeusEx.ini                   Direct3D 9 renderer (through DXVK), 1280x720, first start
+  System/DeusEx.ini                   Direct3D 9 renderer (through DXVK), fullscreen 960x540
+                                      (stretched to the screen, larger interface), first start
                                       marked done (no options window, renderer kept),
                                       the launcher's raw input off and 60 fps; with the mod,
                                       A/B and X/Y swapped to the Switch's labels
@@ -95,7 +96,12 @@ INI = {   # section: {key: value}; sections the file lacks are added at its end
     # in a window the game was much darker.
     "DeusExe": {"RawInput": "False", "FPSLimit": "60", "BorderlessFullscreenWindow": "False"},
     "Engine.Engine": {"GameRenderDevice": "D3D9Drv.D3D9RenderDevice"},
-    "WinDrv.WindowsClient": {"FullscreenViewportX": "1280", "FullscreenViewportY": "720",
+    # 960x540: Wine-NX's win32u emulates the modes below the screen's 1280x720 and
+    # stretches them to it. The interface scales only by whole multiples of 640x480
+    # (Extension's XRootWindow): at 1280x720 it is x1 and small, x2 (the launcher's
+    # GUIScalingFix) leaves it 640x360 and cuts the 640x480 screens; at 960x540 it is
+    # a third larger and every screen fits.
+    "WinDrv.WindowsClient": {"FullscreenViewportX": "960", "FullscreenViewportY": "540",
                              "WindowedViewportX": "1280", "WindowedViewportY": "720",
                              "FullscreenColorBits": "32", "WindowedColorBits": "32",
                              "StartupFullscreen": "True"},

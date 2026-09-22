@@ -56,7 +56,7 @@ void *memmove( void *dst, const void *src, size_t n )
 
 __declspec(dllimport) NTSTATUS NTAPI NtDisplayString( const UNICODE_STRING *str );
 
-#define SETUP_BUILD 3
+#define SETUP_BUILD 4
 
 #define LAUNCHER_SHA     "7517156551f5a6d0351eeaa995395e6d9331efdde483a29f785750a9d1c4d629"   /* DXController 1.6.1 DeusEx.exe */
 #define DXCONTROLLER_SHA "e397dcf482be35c3664428dc38db0fda3639d27e682e1e5d83d4f6e5872206f8"   /* DXController 1.6.1 DXController.u */
