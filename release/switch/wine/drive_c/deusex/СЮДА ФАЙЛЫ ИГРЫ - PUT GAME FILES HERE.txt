@@ -1,0 +1,2 @@
+Сюда — файлы установленной игры Deus Ex (GOG, 1.112fm): папки System, Maps, Textures и остальные.
+Put your installed Deus Ex (GOG, 1.112fm) here: the System, Maps, Textures... folders.

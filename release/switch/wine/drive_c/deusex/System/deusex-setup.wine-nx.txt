@@ -1,0 +1,3 @@
+# One-time setup: Fire.dll, the Russian package, the settings, DirectSound.
+# Its [DEUSEX SETUP] lines are in wine-nx-runtime.log.
+title=Deus Ex: Setup (run once)

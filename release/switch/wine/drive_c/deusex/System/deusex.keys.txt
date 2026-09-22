@@ -1,0 +1,24 @@
+# deusex.exe on Wine-NX: the pad as keyboard and mouse. With DXController the game reads
+# the pad itself (SDL3 through XInput), and Wine-NX stops sending these keys while a
+# program polls XInput; they are the fallback, and the whole map without the mod.
+# Wine-NX names (runtime.c wine_nx_pad_key_names), and only these:
+#   UP DOWN LEFT RIGHT X Y L R ZL ZR PLUS MINUS STICKL STICKR A B
+# UP/DOWN/LEFT/RIGHT are the D-pad and the left stick together.
+# A or B set to 0 send the left / right mouse button. The right stick moves the mouse.
+# Bindings from DefUser.ini; PageUp/Home are added to User.ini by make_pack.py.
+A=0x0        # left mouse: fire, click in menus
+B=0x0        # right mouse: use / pick up / talk
+X=0xBA       # ; : reload
+Y=0x70       # F1: inventory
+L=0x21       # PageUp: previous belt item
+R=0x24       # Home: next belt item
+ZL=0x58      # X: crouch
+ZR=0x20      # Space: jump
+PLUS=0x1B    # Esc: main menu
+MINUS=0x71   # F2: goals
+STICKL=0x14  # CapsLock: walk / run
+STICKR=0xDB  # [ : scope
+UP=0x26      # Up: forward
+DOWN=0x28    # Down: back
+LEFT=0x25    # Left: strafe left
+RIGHT=0x27   # Right: strafe right
