@@ -28,8 +28,10 @@ is the overlay only: **no game files**. You need your own PC copy of Deus Ex (GO
   itself since Test Build 4.)
 - DXVK's `d3d9.dll` next to the game, and a `dxvk.conf` that shows frames without
   waiting for the screen's refresh.
-- Two NSPs: **Deus Ex** (starts the game in Wine-NX, skipping its menu) and
-  **Deus Ex: Setup**.
+- One NSP: **Deus Ex**, which starts the game in Wine-NX without its menu. The setup
+  program is no longer a second icon: the screen before the game
+  ([winenx-start](https://github.com/fungalspores/winenx-start)) runs it when the game
+  has not been set up yet, and opens the game's settings on **+**.
 
 About 30 fps on Liberty Island on the author's console, overclocked: CPU 1683 MHz,
 GPU 537 MHz, RAM 2333 MHz. The log of the last run is `switch/wine/logs/deusex.log`.
@@ -49,12 +51,16 @@ GPU 537 MHz, RAM 2333 MHz. The log of the last run is `switch/wine/logs/deusex.l
 ### Install
 
 1. Copy Wine-NX Test Build 4's `switch` folder to the SD card root.
-2. Copy your installed game (the folder with `System`, `Maps`, `Textures`…) to
+2. Copy `wine-nx-start.nro` from
+   [winenx-start](https://github.com/fungalspores/winenx-start) to `sdmc:/switch/wine/`:
+   the screen the icon opens before the game, and what runs the setup below.
+3. Copy your installed game (the folder with `System`, `Maps`, `Textures`…) to
    `sdmc:/switch/wine/drive_c/deusex/`.
-3. Copy `release/switch` from this repository over the card, **replacing files**.
-4. Install both NSPs from `release/` (DBI, sphaira, Tinfoil).
-5. Start **Deus Ex: Setup** once and wait for "Setup done" (press A).
-6. Start **Deus Ex**.
+4. Copy `release/switch` from this repository over the card, **replacing files**.
+5. Install the NSP from `release/` (DBI, sphaira, Tinfoil).
+6. Start **Deus Ex**. The first time, the screen sees that the game has not been set up
+   — no `Fire.dll.orig` beside it — and runs `deusex-setup.exe` instead: wait for
+   "Setup done", press A, then start the same icon again and play.
 
 In the game's Settings → Controller you can set the stick deadzone, look sensitivity
 and inverted look. The mod's author recommends turning on "Toggle Crouch".
@@ -242,7 +248,10 @@ Deus Ex (издание «Игра года», 1.112fm) на прошитой Ni
   Работает с вашими файлами игры, оригиналы сохраняет как `NAME.orig`.
 - `d3d9.dll` из DXVK рядом с игрой и `dxvk.conf`, с которым кадры не ждут обновления
   экрана.
-- Два NSP: **Deus Ex** (запускает игру в Wine-NX без его меню) и **Deus Ex: Setup**.
+- Один NSP: **Deus Ex** — запускает игру в Wine-NX без его меню. Программа настройки
+  больше не второй значок: экран перед игрой
+  ([winenx-start](https://github.com/fungalspores/winenx-start)) сам её запускает,
+  если игра ещё не настроена, и по **+** открывает настройки игры.
 
 На острове Свободы у автора около 30 кадров в секунду, с разгоном: CPU 1683 МГц,
 GPU 537 МГц, RAM 2333 МГц. Лог последнего запуска — `switch/wine/logs/deusex.log`.
@@ -261,12 +270,16 @@ GPU 537 МГц, RAM 2333 МГц. Лог последнего запуска — 
 ### Установка
 
 1. Скопируйте папку `switch` из Wine-NX Test Build 4 в корень карты.
-2. Скопируйте установленную игру (папку с `System`, `Maps`, `Textures`…) в
+2. Положите `wine-nx-start.nro` из
+   [winenx-start](https://github.com/fungalspores/winenx-start) в `sdmc:/switch/wine/` —
+   это экран перед игрой, он же запускает настройку из пункта 6.
+3. Скопируйте установленную игру (папку с `System`, `Maps`, `Textures`…) в
    `sdmc:/switch/wine/drive_c/deusex/`.
-3. Скопируйте `release/switch` из репозитория на карту **с заменой**.
-4. Установите оба NSP из `release/` (DBI, sphaira, Tinfoil).
-5. Один раз запустите **Deus Ex: Setup** и дождитесь окна «Настройка завершена» (A).
-6. Запускайте **Deus Ex**.
+4. Скопируйте `release/switch` из репозитория на карту **с заменой**.
+5. Установите NSP из `release/` (DBI, sphaira, Tinfoil).
+6. Запускайте **Deus Ex**. В первый раз экран увидит, что игра ещё не настроена (рядом
+   нет `Fire.dll.orig`), и запустит `deusex-setup.exe`: дождитесь окна «Настройка
+   завершена», нажмите A, потом откройте тот же значок ещё раз — и играйте.
 
 В разделе мода Settings → Controller (он на английском) настраиваются мёртвая зона
 стиков, чувствительность обзора и инверсия. Автор мода советует включить в настройках
