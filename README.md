@@ -4,7 +4,7 @@
 
 Deus Ex (Game of the Year, 1.112fm) running on a modded Nintendo Switch through
 [Wine-NX](https://github.com/danfromtico/wine-nx), with real gamepad controls from the
-[DXController](https://github.com/dsgls/DXController) mod, 30–40 fps, the Russian
+[DXController](https://github.com/dsgls/DXController) mod, about 30 fps, the Russian
 text translation, and HOME menu icons that start the game directly. This repository
 is the overlay only: **no game files**. You need your own PC copy of Deus Ex (GOG).
 
@@ -23,21 +23,22 @@ is the overlay only: **no game files**. You need your own PC copy of Deus Ex (GO
 - `deusex-setup.exe`, run once on the console. It fixes `Fire.dll` (otherwise the game
   crashes loading Liberty Island), prepares the Russian package for the mod, writes the
   settings (Direct3D 9 through DXVK, fullscreen 960×540 stretched to the screen,
-  buttons as labelled on the Switch) and
-  registers DirectSound. It works on your own game files and keeps the originals as
-  `NAME.orig`.
+  buttons as labelled on the Switch). It works on your own game files and keeps the
+  originals as `NAME.orig`. (It also registers DirectSound, which Wine-NX has done by
+  itself since Test Build 4.)
 - DXVK's `d3d9.dll` next to the game, and a `dxvk.conf` that shows frames without
   waiting for the screen's refresh.
 - Two NSPs: **Deus Ex** (starts the game in Wine-NX, skipping its menu) and
   **Deus Ex: Setup**.
 
-30–40 fps on Liberty Island on the author's console.
+About 30 fps on Liberty Island on the author's console, overclocked: CPU 1683 MHz,
+GPU 537 MHz, RAM 2333 MHz. The log of the last run is `switch/wine/logs/deusex.log`.
 
 ### Requirements
 
 - A Switch with Atmosphère **1.8.0+** and sigpatches (for the NSPs).
-- [Wine-NX Test Build 2](https://github.com/danfromtico/wine-nx/releases/tag/test-build-2)
-  (build 108). Deus Ex also runs on Test Build 3, because DXVK comes with the pack.
+- [Wine-NX Test Build 4](https://github.com/danfromtico/autorun/releases/tag/test-build-4)
+  (Autorun). It also runs on the older builds: DXVK comes with the pack.
 - **Deus Ex: Game of the Year Edition from GOG** (1.112fm), installed. The setup
   program recognises its files by checksum. For another version it leaves `Fire.dll`
   as it is, and the game will crash on Liberty Island.
@@ -47,7 +48,7 @@ is the overlay only: **no game files**. You need your own PC copy of Deus Ex (GO
 
 ### Install
 
-1. Copy Wine-NX Test Build 2's `switch` folder to the SD card root.
+1. Copy Wine-NX Test Build 4's `switch` folder to the SD card root.
 2. Copy your installed game (the folder with `System`, `Maps`, `Textures`…) to
    `sdmc:/switch/wine/drive_c/deusex/`.
 3. Copy `release/switch` from this repository over the card, **replacing files**.
@@ -83,7 +84,7 @@ down, B to cancel). X puts the item on the belt, L3 changes its ammo and R3 drop
 ### Build from source
 
 ```sh
-sh tools/fetch_components.sh             # Wine-NX Test Build 2 and DXController 1.6.1 into components/
+sh tools/fetch_components.sh             # Wine-NX Test Build 4 and DXController 1.6.1 into components/
 # put msvcp140.dll and vcruntime140.dll (x86, 14.x) into components/vc2022/
 sh tools/build_win32.sh                  # deusex-setup.exe (llvm-mingw)
 pip install cryptography pillow lz4
@@ -184,7 +185,7 @@ Each problem, what caused it and the fix, in the order they showed up.
 | `tools/make_pack.py` | The pack's files (`--overlay`), or the whole game folder for testing; the Russian package and the `SDL3.dll` changes |
 | `tools/make_icon.py` | NSP icons from the manual cover |
 | `tools/build_win32.sh` | Builds `deusex-setup.exe` with llvm-mingw |
-| `tools/fetch_components.sh` | Wine-NX Test Build 2 and DXController 1.6.1 |
+| `tools/fetch_components.sh` | Wine-NX Test Build 4 and DXController 1.6.1 |
 | `nsp/build_nsp.py` | The NSP builder (sphaira's `owo.cpp` in Python) |
 | `release/` | The pack's files and both NSPs |
 | `LICENSE` | GPL-3.0 |
@@ -196,7 +197,7 @@ The pack is **GPL-3.0**, see [LICENSE](LICENSE). It carries DXController's files
 keep their own terms:
 
 - `release/…/SDL3.dll` is SDL 3.4.14 from the mod (**zlib**), with 9 bytes changed.
-- `release/…/d3d9.dll` is DXVK (**zlib**) as shipped with Wine-NX Test Build 2.
+- `release/…/d3d9.dll` is DXVK (**zlib**) as shipped with Wine-NX.
 - `release/…/msvcp140.dll`, `vcruntime140.dll` are Microsoft's Visual C++
   redistributable.
 - The NSPs in `release/` contain sphaira's nx-hbloader forwarder (**ISC**).
@@ -223,7 +224,7 @@ The pack is free and always will be. If it earned it:
 
 Deus Ex (издание «Игра года», 1.112fm) на прошитой Nintendo Switch через
 [Wine-NX](https://github.com/danfromtico/wine-nx): настоящее управление с геймпада через
-мод [DXController](https://github.com/dsgls/DXController), 30–40 кадров в секунду,
+мод [DXController](https://github.com/dsgls/DXController), около 30 кадров в секунду,
 русский перевод текста и иконки на главном экране, которые сразу запускают игру. В
 репозитории только оверлей, **файлов игры нет**. Нужна своя PC-копия Deus Ex (GOG).
 
@@ -236,20 +237,21 @@ Deus Ex (издание «Игра года», 1.112fm) на прошитой Ni
   - готовит русский пакет для мода;
   - записывает настройки: Direct3D 9 через DXVK, полный экран 960×540 (растягивается на
     весь экран), кнопки как подписаны на Switch;
-  - регистрирует DirectSound.
+  - регистрирует DirectSound (начиная с Test Build 4 это делает и сам Wine-NX).
 
   Работает с вашими файлами игры, оригиналы сохраняет как `NAME.orig`.
 - `d3d9.dll` из DXVK рядом с игрой и `dxvk.conf`, с которым кадры не ждут обновления
   экрана.
 - Два NSP: **Deus Ex** (запускает игру в Wine-NX без его меню) и **Deus Ex: Setup**.
 
-На острове Свободы у автора 30–40 кадров в секунду.
+На острове Свободы у автора около 30 кадров в секунду, с разгоном: CPU 1683 МГц,
+GPU 537 МГц, RAM 2333 МГц. Лог последнего запуска — `switch/wine/logs/deusex.log`.
 
 ### Что нужно
 
 - Switch с Atmosphère **1.8.0+** и sigpatches (для NSP).
-- [Wine-NX Test Build 2](https://github.com/danfromtico/wine-nx/releases/tag/test-build-2)
-  (build 108). Deus Ex работает и на Test Build 3: DXVK идёт в паке.
+- [Wine-NX Test Build 4](https://github.com/danfromtico/autorun/releases/tag/test-build-4)
+  (Autorun). Игра работает и на старых сборках: DXVK идёт в паке.
 - Установленная **Deus Ex: Game of the Year Edition из GOG** (1.112fm). Программа
   настройки узнаёт её файлы по контрольным суммам. С другой версией `Fire.dll` останется
   как есть, и игра упадёт на острове Свободы.
@@ -258,7 +260,7 @@ Deus Ex (издание «Игра года», 1.112fm) на прошитой Ni
 
 ### Установка
 
-1. Скопируйте папку `switch` из Wine-NX Test Build 2 в корень карты.
+1. Скопируйте папку `switch` из Wine-NX Test Build 4 в корень карты.
 2. Скопируйте установленную игру (папку с `System`, `Maps`, `Textures`…) в
    `sdmc:/switch/wine/drive_c/deusex/`.
 3. Скопируйте `release/switch` из репозитория на карту **с заменой**.

@@ -1,6 +1,6 @@
 #!/bin/sh
 # What the pack is built from, unpacked into components/:
-#   components/wine-nx/            Wine-NX Test Build 2 (github.com/danfromtico/wine-nx):
+#   components/wine-nx/            Wine-NX Test Build 4 (github.com/danfromtico/autorun):
 #                                  DXVK's d3d9.dll, the runtime NRO and sphaira's 32-bit
 #                                  forwarder, which nsp/build_nsp.py cuts its forwarder from
 #   components/dxcontroller/v1.6.1 DXController 1.6.1 (github.com/dsgls/DXController, GPLv3)
@@ -9,15 +9,15 @@
 # Windows, or Microsoft's vc_redist.x86.exe) into components/vc2022/.
 set -e
 HERE=$(cd "$(dirname "$0")/.." && pwd)
-WINENX=https://github.com/danfromtico/wine-nx/releases/download/test-build-2
+WINENX=https://github.com/danfromtico/autorun/releases/download/test-build-4
 MOD=https://github.com/dsgls/DXController/releases/download/v1.6.1/DXController-v1.6.1.zip
 
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
-curl -fL -o "$tmp/wine.zip" "$WINENX/wine-test-build-2.zip"
+curl -fL -o "$tmp/wine.zip" "$WINENX/autorun-test-build-4.zip"
 curl -fL -o "$tmp/sphaira-32bit-forwaders.nro" "$WINENX/sphaira-32bit-forwaders.nro"
 curl -fL -o "$tmp/DXController-v1.6.1.zip" "$MOD"
 shasum -a 256 -c - <<EOF
-7ab014186f7927c220b94374bd691fbf7127efd728d822e6bc97cc278e25470f  $tmp/wine.zip
+183ebb2f5d4d17903e9f2e3d4d566d0921bfd568eee0567d21ead1e0f1241ad2  $tmp/wine.zip
 ad34de3b9b71b12fd769939133db9f36e6e433f97d4093e387829acf6359a963  $tmp/sphaira-32bit-forwaders.nro
 14f52be13b670da0e483e2c14cc2f324ae81fd1c0b17da5a05fd7fe123d53e0c  $tmp/DXController-v1.6.1.zip
 EOF
