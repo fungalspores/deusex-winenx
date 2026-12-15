@@ -218,7 +218,7 @@ published by Eidos Interactive.
 
 The pack is free and always will be. If it earned it:
 
-- **Boosty**: <https://boosty.to/fspores>
+- **Telegram**: <https://t.me/FSpores>
 - **USDT (TRC-20 only)**: `TZ5kQSx4HSe8GWr9SfVunYJDofcGLtPWZ7`
 - **Channel**: <https://t.me/fspores>
 
@@ -412,7 +412,7 @@ Capstone (проверки) · Deus Ex — Ion Storm, издатель Eidos Int
 
 Пак бесплатный и таким останется. Если пригодился:
 
-- **Boosty**: <https://boosty.to/fspores>
+- **Telegram**: <https://t.me/FSpores>
 - **USDT (только TRC-20)**: `TZ5kQSx4HSe8GWr9SfVunYJDofcGLtPWZ7`
 - **Канал**: <https://t.me/fspores>
 
